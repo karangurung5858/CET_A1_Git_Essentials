@@ -4,23 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurant Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
         /* ============================================
-           DESIGN STYLE: Modern Minimalist Restaurant Menu
+           DESIGN STYLE: Luxury Dark Theme Restaurant Menu
            ============================================
-           This design follows a clean, elegant approach commonly
-           used in contemporary café and restaurant menus.
-           
-           Key Design Elements:
-           - Card-based layout with soft shadows
-           - Gradient background for visual appeal
-           - Serif typography for elegance
-           - Ample white space for readability
-           - Clear hierarchy with sections and items
+           Updated Design Features:
+           - Dark elegant background with golden accents
+           - Google Fonts: Playfair Display (headings) + Lato (body)
+           - Rich dark color palette for premium feel
+           - Gold gradient border effect
+           - Classic fine dining typography style
            ============================================ */
 
         /* ===== RESET STYLES ===== */
-        /* Remove default browser spacing and ensure consistent box-sizing */
+        /* Remove all default browser margins, padding and use border-box sizing */
         * {
             margin: 0;
             padding: 0;
@@ -28,200 +26,307 @@
         }
 
         /* ===== BODY STYLES ===== */
-        /* Creates a vibrant gradient background inspired by sunset/warm colors
-           Perfect for food-related businesses to evoke warmth and appetite */
+        /* Deep dark background with subtle texture effect using radial gradient
+           Inspired by luxury fine dining restaurant menus and premium brand identity */
         body {
-            font-family: 'Georgia', serif; /* Serif font for classic, elegant feel */
-            background: linear-gradient(135deg, #e91e63 0%, #ff6b9d 50%, #ff9966 100%);
-            /* Gradient creates depth and visual interest - pink to coral gradient */
-            min-height: 100vh; /* Full viewport height */
-            display: flex; /* Flexbox for centering */
-            justify-content: center; /* Horizontal centering */
-            align-items: center; /* Vertical centering */
-            padding: 20px; /* Breathing room on all sides */
+            font-family: 'Lato', sans-serif;
+            /* Clean modern sans-serif for body text - easy to read */
+            background: radial-gradient(ellipse at top, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+            /* Deep navy to midnight blue gradient - luxury and sophistication */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
         }
 
-        /* ===== MENU CONTAINER (Card Design) ===== */
-        /* This is the main white card that holds all menu content
-           Card-based design is popular in modern UI for its clean separation */
+        /* ===== GOLD BORDER WRAPPER ===== */
+        /* Outer golden glow wrapper to simulate a premium golden border frame
+           This technique uses padding + gradient background for elegant border effect */
+        .menu-wrapper {
+            background: linear-gradient(145deg, #c9a84c, #f5d17a, #c9a84c, #a0782a);
+            /* Gold gradient border - simulates real gold foil effect */
+            padding: 3px;
+            /* Thin border creates subtle but luxurious golden frame */
+            border-radius: 12px;
+            max-width: 620px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(201, 168, 76, 0.2);
+            /* Deep shadow + golden glow for floating card effect */
+        }
+
+        /* ===== MENU CONTAINER (Main Card) ===== */
+        /* Inner dark card that sits inside the golden border
+           Dark background contrasts beautifully with gold accents */
         .menu-container {
-            background: #f5f5f5; /* Off-white background - softer than pure white */
-            width: 100%; /* Responsive width */
-            max-width: 600px; /* Maximum width for readability */
-            padding: 50px 40px; /* Generous internal spacing */
-            border-radius: 8px; /* Rounded corners for modern, friendly feel */
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
-            /* Soft shadow creates depth and "floating" effect - Material Design inspired */
+            background: linear-gradient(180deg, #1c1c1c 0%, #2a2a2a 100%);
+            /* Dark charcoal gradient - premium and sleek */
+            width: 100%;
+            padding: 50px 45px;
+            border-radius: 10px;
+            /* Slightly smaller radius than wrapper to show gold border */
         }
 
         /* ===== MENU TITLE ===== */
-        /* Large decorative heading using cursive/script font
-           Script fonts are traditional for restaurant menus, adding personality */
+        /* Playfair Display italic for elegant script-like heading
+           This font is used in high-end editorial and luxury brand design */
         .menu-title {
-            font-family: 'Brush Script MT', cursive; /* Handwritten-style font */
-            font-size: 72px; /* Large, attention-grabbing size */
-            text-align: center; /* Centered alignment */
-            margin-bottom: 10px; /* Space below title */
-            color: #333; /* Dark gray instead of black for softer look */
+            font-family: 'Playfair Display', serif;
+            /* Playfair Display = elegant, high-contrast serif - used in Vogue, luxury brands */
+            font-size: 72px;
+            font-style: italic;
+            /* Italic style gives handwritten/script feel similar to original */
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #c9a84c, #f5d17a, #c9a84c);
+            /* Gold gradient applied to text for premium metallic look */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        /* ===== DECORATIVE DIVIDER LINE ===== */
+        /* Thin gold line under the title for visual separation
+           Ornamental lines are a classic fine dining menu design element */
+        .title-divider {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+            /* Fades in and out - elegant and subtle */
+            margin: 0 auto 10px auto;
         }
 
         /* ===== OPENING HOURS ===== */
-        /* Subtle, italicized text for secondary information
-           Positioned just below the title for quick reference */
+        /* Light, airy text for secondary information
+           Lato Light weight creates an elegant, thin appearance */
         .menu-hours {
-            text-align: center; /* Centered under the title */
-            font-size: 14px; /* Smaller, supporting text size */
-            color: #999; /* Light gray - de-emphasized text */
-            font-style: italic; /* Italic adds elegance and indicates secondary info */
-            margin-bottom: 40px; /* Significant space before menu items begin */
+            text-align: center;
+            font-family: 'Lato', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            /* Light weight = delicate and refined */
+            color: #a0a0a0;
+            /* Muted gray - visible but clearly secondary information */
+            font-style: italic;
+            letter-spacing: 1.5px;
+            /* Spaced letters add elegance to small text */
+            margin-bottom: 45px;
         }
 
         /* ===== SECTION TITLES ===== */
-        /* Category headers that organize menu items
-           Bold and underlined to create clear visual hierarchy */
+        /* Playfair Display bold for category headers
+           Maintains typographic consistency with the title */
         .section-title {
-            font-size: 20px; /* Prominent but not overwhelming */
-            font-weight: bold; /* Strong emphasis for category headers */
-            color: #333; /* Matches title color for consistency */
-            margin-bottom: 20px; /* Space before items in this section */
-            border-bottom: 2px solid #333; /* Underline creates clear separation */
-            padding-bottom: 5px; /* Space between text and border */
+            font-family: 'Playfair Display', serif;
+            /* Same font family as title for visual consistency */
+            font-size: 20px;
+            font-weight: 700;
+            color: #c9a84c;
+            /* Gold color matches border and title for cohesive branding */
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #c9a84c;
+            /* Gold underline reinforces the luxury gold theme */
+            letter-spacing: 1px;
         }
 
         /* ===== MENU ITEM CONTAINER ===== */
-        /* Flexbox layout for perfect alignment of item details and price
-           This is the "split layout" design pattern - common in menus */
+        /* Flexbox layout for perfect name/price alignment
+           Standard menu layout pattern used globally */
         .menu-item {
-            display: flex; /* Flexbox for horizontal layout */
-            justify-content: space-between; /* Pushes price to the right */
-            margin-bottom: 25px; /* Spacing between menu items */
+            display: flex;
+            justify-content: space-between;
+            /* Spaces name to left, price to right */
+            align-items: flex-start;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #333;
+            /* Subtle dark separator between items for clarity */
+        }
+
+        /* ===== REMOVE BORDER FROM LAST ITEM ===== */
+        /* Clean look - no unnecessary border at the end of a section */
+        .menu-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
         }
 
         /* ===== ITEM INFORMATION SECTION ===== */
-        /* Left side of menu item - contains name and description */
+        /* Left side that holds item name and description */
         .item-info {
-            flex: 1; /* Takes up available space, pushing price right */
+            flex: 1;
+            padding-right: 20px;
+            /* Space between description and price */
         }
 
         /* ===== ITEM NAME ===== */
-        /* Bold item name stands out as the primary identifier */
+        /* Lato Bold for item names - strong and readable on dark background */
         .item-name {
-            font-size: 18px; /* Readable size */
-            font-weight: bold; /* Makes item name prominent */
-            color: #333; /* Dark color for strong contrast */
-            margin-bottom: 5px; /* Small gap before description */
+            font-family: 'Lato', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            /* Bold weight ensures item name is clearly identifiable */
+            color: #f0e6d3;
+            /* Warm off-white - easier on eyes than pure white on dark background */
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
         }
 
         /* ===== ITEM DESCRIPTION ===== */
-        /* Smaller, italicized text that provides additional details
-           Italics indicate secondary/supporting information */
+        /* Lato Light weight for descriptions - subtle and refined look */
         .item-description {
-            font-size: 13px; /* Smaller than item name - creates hierarchy */
-            color: #666; /* Medium gray - readable but de-emphasized */
-            font-style: italic; /* Adds elegance and shows it's descriptive text */
-            line-height: 1.4; /* Better readability for multi-line descriptions */
+            font-family: 'Lato', sans-serif;
+            font-size: 12px;
+            font-weight: 300;
+            /* Thin weight creates hierarchy - clearly less important than name */
+            color: #888;
+            /* Muted gray for secondary text */
+            font-style: italic;
+            line-height: 1.6;
+            /* Generous line height for comfortable reading */
+            letter-spacing: 0.3px;
         }
 
         /* ===== ITEM PRICE ===== */
-        /* Right-aligned price with consistent styling
-           Bold to match item name importance */
+        /* Gold colored price to make it stand out and align with luxury theme */
         .item-price {
-            font-size: 16px; /* Slightly smaller than item name */
-            color: #333; /* Matches primary text color */
-            font-weight: bold; /* Emphasizes the price */
-            margin-left: 20px; /* Space between description and price */
-            white-space: nowrap; /* Prevents price from wrapping to new line */
+            font-family: 'Playfair Display', serif;
+            /* Serif font for price adds classic elegance */
+            font-size: 16px;
+            color: #c9a84c;
+            /* Gold price color - eye-catching and premium */
+            font-weight: 700;
+            white-space: nowrap;
+            /* Prevents price wrapping to second line */
+            padding-top: 2px;
         }
 
         /* ===== SECTION SPACING ===== */
-        /* Separates different menu sections with generous white space
-           White space is crucial in minimalist design for clarity */
+        /* Generous space between Sandwiches and Soups sections */
         .menu-section {
-            margin-bottom: 40px; /* Large gap between sections */
+            margin-bottom: 40px;
+        }
+
+        /* ===== LAST SECTION NO EXTRA MARGIN ===== */
+        /* Clean bottom spacing without unnecessary extra space */
+        .menu-section:last-child {
+            margin-bottom: 0;
         }
 
         /* ============================================
            DESIGN PRINCIPLES APPLIED:
            ============================================
-           1. VISUAL HIERARCHY: Size, weight, and color create clear importance levels
-           2. WHITESPACE: Generous spacing prevents cluttered appearance
-           3. ALIGNMENT: Consistent left/right alignment creates order
-           4. CONTRAST: Dark text on light background ensures readability
-           5. COLOR PSYCHOLOGY: Warm gradient evokes appetite and comfort
-           6. TYPOGRAPHY: Serif fonts suggest quality and tradition
-           7. CARD DESIGN: Modern UI pattern that frames content beautifully
-           8. RESPONSIVE: Flexbox and max-width ensure mobile compatibility
+           1. LUXURY DARK THEME: Deep navy/charcoal evokes premium dining
+           2. GOLD ACCENTS: Gold is universally associated with luxury/quality
+           3. TYPOGRAPHY PAIRING: Playfair Display + Lato = classic + modern
+           4. COLOR HIERARCHY: Gold > Off-white > Gray for clear importance
+           5. NEGATIVE SPACE: Dark background with spaced elements feels premium
+           6. BORDER EFFECT: Gold gradient border simulates physical luxury card
+           7. LETTER SPACING: Adds elegance to headings and small text
+           8. FONT WEIGHTS: 300/400/700 weights create clear visual hierarchy
            ============================================ */
     </style>
 </head>
 <body>
-    <div class="menu-container">
-        <h1 class="menu-title">Menu</h1>
-        <p class="menu-hours">Open from 8am to 9pm every day</p>
 
-        <div class="menu-section">
-            <h2 class="section-title">Sandwiches and wraps</h2>
-            
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Ham and Cheese</div>
-                    <div class="item-description">Cooked ham, cheddar cheese slices, wholemeal bread</div>
-                </div>
-                <div class="item-price">£2.95</div>
-            </div>
+    <!-- Gold border wrapper surrounds the entire menu card -->
+    <div class="menu-wrapper">
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Hummus and Feta</div>
-                    <div class="item-description">Roasted red pepper hummus, feta, salad, rye bread</div>
-                </div>
-                <div class="item-price">£3.95</div>
-            </div>
+        <!-- Main menu card with dark background -->
+        <div class="menu-container">
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Egg classic</div>
-                    <div class="item-description">Free range eggs, mayo, malted granary bread</div>
-                </div>
-                <div class="item-price">£1.95</div>
-            </div>
+            <!-- Menu Title in Playfair Display italic with gold gradient -->
+            <h1 class="menu-title">Menu</h1>
 
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Chicken wrap</div>
-                    <div class="item-description">Chargrilled chicken, garlic mayo, shredded lettuce, plain wrap</div>
+            <!-- Decorative thin gold divider line below title -->
+            <div class="title-divider"></div>
+
+            <!-- Opening hours in light gray italic text -->
+            <p class="menu-hours">Open from 8am to 9pm every day</p>
+
+            <!-- ===== SANDWICHES AND WRAPS SECTION ===== -->
+            <div class="menu-section">
+                <h2 class="section-title">Sandwiches and wraps</h2>
+
+                <!-- Ham and Cheese -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Ham and Cheese</div>
+                        <div class="item-description">Cooked ham, cheddar cheese slices, wholemeal bread</div>
+                    </div>
+                    <div class="item-price">£2.95</div>
                 </div>
-                <div class="item-price">£1.95</div>
+
+                <!-- Hummus and Feta -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Hummus and Feta</div>
+                        <div class="item-description">Roasted red pepper hummus, feta, salad, rye bread</div>
+                    </div>
+                    <div class="item-price">£3.95</div>
+                </div>
+
+                <!-- Egg Classic -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Egg classic</div>
+                        <div class="item-description">Free range eggs, mayo, malted granary bread</div>
+                    </div>
+                    <div class="item-price">£1.95</div>
+                </div>
+
+                <!-- Chicken Wrap -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Chicken wrap</div>
+                        <div class="item-description">Chargrilled chicken, garlic mayo, shredded lettuce, plain wrap</div>
+                    </div>
+                    <div class="item-price">£1.95</div>
+                </div>
+
             </div>
+            <!-- END SANDWICHES SECTION -->
+
+            <!-- ===== SOUPS SECTION ===== -->
+            <div class="menu-section">
+                <h2 class="section-title">Soups</h2>
+
+                <!-- Carrot and Coriander -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Carrot and coriander</div>
+                        <div class="item-description">Warming carrot and coriander seed soup with spices</div>
+                    </div>
+                    <div class="item-price">£2.50</div>
+                </div>
+
+                <!-- Lentil -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Lentil</div>
+                        <div class="item-description">Hearty red lentil soup with a dash of sour cream</div>
+                    </div>
+                    <div class="item-price">£2.50</div>
+                </div>
+
+                <!-- Tomato -->
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Tomato</div>
+                        <div class="item-description">Homemade organic roasted tomato soup</div>
+                    </div>
+                    <div class="item-price">£2.50</div>
+                </div>
+
+            </div>
+            <!-- END SOUPS SECTION -->
+
         </div>
+        <!-- END MENU CONTAINER -->
 
-        <div class="menu-section">
-            <h2 class="section-title">Soups</h2>
-            
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Carrot and coriander</div>
-                    <div class="item-description">Warming carrot and coriander seed soup with spices</div>
-                </div>
-                <div class="item-price">£2.50</div>
-            </div>
-
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Lentil</div>
-                    <div class="item-description">Hearty red lentil soup with a dash of sour cream</div>
-                </div>
-                <div class="item-price">£2.50</div>
-            </div>
-
-            <div class="menu-item">
-                <div class="item-info">
-                    <div class="item-name">Tomato</div>
-                    <div class="item-description">Homemade organic roasted tomato soup</div>
-                </div>
-                <div class="item-price">£2.50</div>
-            </div>
-        </div>
     </div>
+    <!-- END MENU WRAPPER -->
+
 </body>
 </html>
